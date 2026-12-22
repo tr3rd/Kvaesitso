@@ -217,6 +217,13 @@ sealed interface FontFamily {
     @Serializable
     @SerialName("system")
     data class System(val name: String) : FontFamily
+
+    /**
+     * A font file the user imported into filesDir/fonts (nors-launcher).
+     */
+    @Serializable
+    @SerialName("custom")
+    data class Custom(val displayName: String, val fileName: String) : FontFamily
 }
 
 @Serializable(with = FontWeightSerializer::class)

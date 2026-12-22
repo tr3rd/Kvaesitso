@@ -843,6 +843,9 @@
     <string name="widget_density_normal">Normal</string>
     <string name="widget_density_spacious">Spacious</string>
     <string name="preference_grid_label_size">Label size</string>
+    <string name="font_category_custom">Custom fonts</string>
+    <string name="font_import">Import font…</string>
+    <string name="font_import_summary">Drop in a .ttf or .otf file (e.g. JetBrains Mono Nerd). Tap a font to use it, the trash icon to remove it.</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="gesture_action_widgets_new">New widgets page</string>
     <string name="gesture_action_widgets_empty">Empty</string>

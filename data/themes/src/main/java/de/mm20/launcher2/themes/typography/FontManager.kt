@@ -1,12 +1,14 @@
 package de.mm20.launcher2.themes.typography
 
 import android.content.Context
+import java.io.File
 
 data class FontList(
     val builtIn: List<FontFamily>,
     val generic: List<FontFamily>,
     val deviceDefault: List<FontFamily>,
     val system: List<FontFamily>,
+    val custom: List<FontFamily> = emptyList(),
 )
 
 data class VariableFontAxis(
@@ -31,6 +33,15 @@ class FontManager(
 
         val deviceBodyExists = deviceBodyResId != 0 &&
                 context.resources.getString(deviceBodyResId).isNotBlank()
+
+        // nors-launcher: user-imported fonts live in filesDir/fonts
+        val fontsDir = File(context.filesDir, "fonts")
+        val custom = fontsDir.listFiles { f ->
+            f.isFile && f.extension.lowercase() in setOf("ttf", "otf")
+        }?.sortedBy { it.name.lowercase() }
+            ?.map { FontFamily.Custom(it.nameWithoutExtension, it.name) }
+            ?: emptyList()
+
         return FontList(
             builtIn = listOf(FontFamily.LauncherDefault()),
             generic = listOf(
@@ -43,6 +54,7 @@ class FontManager(
                 if (deviceBodyExists) FontFamily.DeviceBody else null,
             ),
             system = emptyList(),
+            custom = custom,
         )
     }
 

@@ -67,7 +67,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import de.mm20.launcher2.serialization.UUIDSerializer
+import java.io.File
 import de.mm20.launcher2.themes.typography.DefaultEmphasizedTextStyles
 import de.mm20.launcher2.themes.typography.DefaultTextStyles
 import de.mm20.launcher2.themes.typography.FontManager
@@ -823,7 +827,17 @@ private fun FontPreference(
         expanded = showDialog,
         onDismissRequest = { showDialog = false },
     ) {
-        val fonts = remember { fontManager.getInstalledFonts() }
+        // nors-launcher: bump the version after import/remove to refresh the list
+        var fontsVersion by remember { mutableStateOf(0) }
+        val fonts = remember(fontsVersion) { fontManager.getInstalledFonts() }
+        val importLauncher = rememberLauncherForActivityResult(
+            ActivityResultContracts.OpenDocument()
+        ) { uri ->
+            if (uri != null) {
+                importFont(context, uri)
+                fontsVersion++
+            }
+        }
         LazyColumn(
             contentPadding = PaddingValues(
                 start = 16.dp,
@@ -868,6 +882,64 @@ private fun FontPreference(
                             onValueChange(it)
                             showDialog = false
                         })
+                }
+            }
+
+            // nors-launcher: imported fonts + import row
+            item {
+                PreferenceCategory(stringResource(R.string.font_category_custom)) {
+                    for (font in fonts.custom) {
+                        if (font is ThemeFontFamily.Custom) {
+                            val f = remember(font) { fontFamilyOf(context, font) }
+                            Preference(
+                                title = font.displayName,
+                                icon = {
+                                    Text(
+                                        text = stringResource(R.string.typo_preview_extra_short),
+                                        style = TextStyle(
+                                            fontFamily = f,
+                                            fontWeight = FontWeight.Normal,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            fontSize = 24.sp,
+                                            textAlign = TextAlign.Center,
+                                        )
+                                    )
+                                },
+                                onClick = {
+                                    onValueChange(font)
+                                    showDialog = false
+                                },
+                                controls = {
+                                    IconButton(
+                                        onClick = {
+                                            removeFont(context, font.fileName)
+                                            fontsVersion++
+                                        }
+                                    ) {
+                                        Icon(
+                                            painterResource(R.drawable.delete_24px),
+                                            null,
+                                            tint = MaterialTheme.colorScheme.error,
+                                        )
+                                    }
+                                },
+                            )
+                        }
+                    }
+                    Preference(
+                        title = stringResource(R.string.font_import),
+                        summary = stringResource(R.string.font_import_summary),
+                        icon = {
+                            Icon(
+                                painterResource(R.drawable.add_20px),
+                                null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        onClick = {
+                            importLauncher.launch(arrayOf("*/*"))
+                        },
+                    )
                 }
             }
 
@@ -993,6 +1065,7 @@ private fun getFontName(context: Context, fontFamily: ThemeFontFamily?): String 
         is ThemeFontFamily.DeviceHeadline -> context.getString(R.string.font_name_device_headline)
         is ThemeFontFamily.DeviceBody -> context.getString(R.string.font_name_device_body)
         is ThemeFontFamily.System -> fontFamily.name
+        is ThemeFontFamily.Custom -> fontFamily.displayName
         is ThemeFontFamily.SansSerif -> "sans-serif"
         is ThemeFontFamily.Serif -> "serif"
         is ThemeFontFamily.Monospace -> "monospace"
@@ -1018,6 +1091,25 @@ private fun getFontSummary(context: Context, fontFamily: ThemeFontFamily?): Stri
 
         else -> null
     }
+}
+
+// nors-launcher: import/remove user font files (filesDir/fonts)
+private fun importFont(context: Context, uri: Uri): String? {
+    val originalName = context.contentResolver.query(uri, null, null, null, null)?.use { c ->
+        val idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+        if (idx >= 0 && c.moveToFirst()) c.getString(idx) else null
+    } ?: "custom-font.ttf"
+    val sanitized = originalName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+    val dir = File(context.filesDir, "fonts").apply { mkdirs() }
+    val target = File(dir, sanitized)
+    context.contentResolver.openInputStream(uri)?.use { input ->
+        target.outputStream().use { output -> input.copyTo(output) }
+    } ?: return null
+    return target.name
+}
+
+private fun removeFont(context: Context, fileName: String) {
+    File(context.filesDir, "fonts/$fileName").delete()
 }
 
 @Composable
