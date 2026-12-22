@@ -146,6 +146,39 @@ fun HomescreenSettingsScreen() {
 
         }
         item {
+            PreferenceCategory(stringResource(R.string.preference_category_nors)) {
+                val preferredRefreshRate by viewModel.preferredRefreshRate.collectAsStateWithLifecycle()
+                val widgetDensity by viewModel.widgetDensity.collectAsStateWithLifecycle()
+                ListPreference(
+                    title = stringResource(R.string.preference_refresh_rate),
+                    summary = stringResource(R.string.preference_refresh_rate_summary),
+                    items = listOf(
+                        stringResource(R.string.refresh_rate_auto) to "auto",
+                        stringResource(R.string.refresh_rate_60) to "60",
+                        stringResource(R.string.refresh_rate_90) to "90",
+                        stringResource(R.string.refresh_rate_120) to "120",
+                    ),
+                    value = preferredRefreshRate,
+                    onValueChanged = {
+                        viewModel.setPreferredRefreshRate(it)
+                    },
+                )
+                ListPreference(
+                    title = stringResource(R.string.preference_widget_density),
+                    summary = stringResource(R.string.preference_widget_density_summary),
+                    items = listOf(
+                        stringResource(R.string.widget_density_compact) to 0,
+                        stringResource(R.string.widget_density_normal) to 1,
+                        stringResource(R.string.widget_density_spacious) to 2,
+                    ),
+                    value = widgetDensity,
+                    onValueChanged = {
+                        viewModel.setWidgetDensity(it)
+                    },
+                )
+            }
+        }
+        item {
             PreferenceCategory(stringResource(R.string.preference_category_searchbar)) {
                 SearchBarStylePreference(
                     title = stringResource(R.string.preference_search_bar_style),

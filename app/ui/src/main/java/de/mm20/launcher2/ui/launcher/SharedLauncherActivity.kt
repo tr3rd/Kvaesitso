@@ -82,13 +82,21 @@ import de.mm20.launcher2.ui.locals.LocalWindowSize
 import de.mm20.launcher2.ui.overlays.OverlayHost
 import de.mm20.launcher2.ui.theme.LauncherTheme
 import de.mm20.launcher2.ui.theme.wallpaperColorsAsState
+import androidx.lifecycle.lifecycleScope
+import de.mm20.launcher2.preferences.ui.UiSettings
+import kotlin.math.abs
+import kotlinx.coroutines.launch
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 
 abstract class SharedLauncherActivity(
     private val mode: LauncherActivityMode
-) : BaseActivity() {
+) : BaseActivity(), KoinComponent {
 
     private val viewModel: LauncherScaffoldVM by viewModels()
+
+    private val uiSettings: UiSettings by inject()
 
     internal val enterHomeTransitionManager = EnterHomeTransitionManager()
 
@@ -99,6 +107,10 @@ abstract class SharedLauncherActivity(
             window.isStatusBarContrastEnforced = false
         }
         super.onCreate(savedInstanceState)
+
+        lifecycleScope.launch {
+            uiSettings.preferredRefreshRate.collect { applyPreferredRefreshRate(it) }
+        }
 
         if (savedInstanceState != null) {
             pauseOnHome = savedInstanceState.getBoolean("pauseOnHome")
@@ -467,6 +479,20 @@ abstract class SharedLauncherActivity(
                     }
                 }
             }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyPreferredRefreshRate(rate: String) {
+        val display = if (isAtLeastApiLevel(30)) display else windowManager.defaultDisplay
+        val modes = display.supportedModes
+        if (modes.isEmpty()) return
+        val target = if (rate == "auto") null else {
+            val hz = rate.toFloatOrNull() ?: return
+            modes.minByOrNull { abs(it.refreshRate - hz) }
+        }
+        window.attributes = window.attributes.apply {
+            preferredDisplayModeId = target?.modeId ?: 0
         }
     }
 

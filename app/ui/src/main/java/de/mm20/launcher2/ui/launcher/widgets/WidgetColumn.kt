@@ -35,8 +35,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import de.mm20.launcher2.preferences.ui.UiSettings
 import de.mm20.launcher2.ui.R
 import de.mm20.launcher2.ui.base.LocalAppWidgetHost
+import org.koin.compose.koinInject
 import de.mm20.launcher2.ui.ktx.animateTo
 import de.mm20.launcher2.ui.launcher.sheets.WidgetPickerSheet
 import de.mm20.launcher2.ui.locals.LocalSnackbarHostState
@@ -54,6 +56,8 @@ fun WidgetColumn(
 
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val uiSettings: UiSettings = koinInject()
+    val widgetDensity by uiSettings.widgetDensity.collectAsState(1)
     val viewModel: WidgetsVM = viewModel(
         key = "widgets-column-$parentId",
         factory = WidgetsVM.Factory(parentId),
@@ -112,12 +116,21 @@ fun WidgetColumn(
                             viewModel.updateWidget(it)
                         },
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .then(
+                                if (widgetDensity == 0) {
+                                    Modifier.fillMaxWidth(0.8f)
+                                } else {
+                                    Modifier.fillMaxWidth()
+                                }
+                            )
                             .onPlaced {
                                 swapThresholds[i][0] = it.positionInParent().y
                                 swapThresholds[i][1] = it.positionInParent().y + it.size.height
                             }
-                            .padding(top = if (i > 0) 8.dp else 0.dp)
+                            .padding(
+                                top = if (i > 0) 8.dp else 0.dp,
+                                bottom = if (widgetDensity == 2) 12.dp else 0.dp,
+                            )
                             .offset {
                                 IntOffset(0, offsetY.value.toInt())
                             },

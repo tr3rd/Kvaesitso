@@ -166,6 +166,21 @@ class HomescreenSettingsScreenVM(
         uiSettings.setHomeScreenWidgets(widgetsOnHomeScreen)
     }
 
+    // nors extras
+    val preferredRefreshRate = uiSettings.preferredRefreshRate
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), "auto")
+
+    fun setPreferredRefreshRate(rate: String) {
+        uiSettings.setPreferredRefreshRate(rate)
+    }
+
+    val widgetDensity = uiSettings.widgetDensity
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), 1)
+
+    fun setWidgetDensity(density: Int) {
+        uiSettings.setWidgetDensity(density)
+    }
+
     companion object : KoinComponent {
         val Factory = viewModelFactory {
             initializer {

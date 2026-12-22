@@ -109,6 +109,16 @@ fun IconsSettingsScreen() {
                         viewModel.setIconSize(it)
                     }
                 )
+                SliderPreference(
+                    title = stringResource(R.string.preference_grid_label_size),
+                    value = grid.labelSize,
+                    step = 1,
+                    min = 8,
+                    max = 20,
+                    onValueChanged = {
+                        viewModel.setLabelSize(it)
+                    }
+                )
                 SwitchPreference(
                     title = stringResource(R.string.preference_grid_labels),
                     summary = stringResource(R.string.preference_grid_labels_summary),

@@ -24,6 +24,7 @@ data class GridSettings(
     val showLabels: Boolean = true,
     val showList: Boolean = false,
     val showListIcons: Boolean = true,
+    val labelSize: Int = 12,
 )
 
 class UiSettings internal constructor(
@@ -51,6 +52,7 @@ class UiSettings internal constructor(
                 showListIcons = it.gridListIcons,
                 iconSize = it.gridIconSize,
                 columnCount = it.gridColumnCount,
+                labelSize = it.gridLabelSize,
             )
         }
 
@@ -377,6 +379,31 @@ class UiSettings internal constructor(
     fun setWidgetEditButton(editButton: Boolean) {
         launcherDataStore.update {
             it.copy(widgetsEditButton = editButton)
+        }
+    }
+
+    // nors extras
+    val preferredRefreshRate
+        get() = launcherDataStore.data.map { it.preferredRefreshRate }.distinctUntilChanged()
+
+    fun setPreferredRefreshRate(rate: String) {
+        launcherDataStore.update {
+            it.copy(preferredRefreshRate = rate)
+        }
+    }
+
+    val widgetDensity
+        get() = launcherDataStore.data.map { it.widgetDensity }.distinctUntilChanged()
+
+    fun setWidgetDensity(density: Int) {
+        launcherDataStore.update {
+            it.copy(widgetDensity = density)
+        }
+    }
+
+    fun setGridLabelSize(labelSize: Int) {
+        launcherDataStore.update {
+            it.copy(gridLabelSize = labelSize)
         }
     }
 }

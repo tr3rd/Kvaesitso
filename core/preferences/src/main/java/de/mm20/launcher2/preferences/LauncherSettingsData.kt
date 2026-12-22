@@ -115,6 +115,11 @@ data class LauncherSettingsData internal constructor(
     val gridList: Boolean = false,
     val gridListIcons: Boolean = true,
 
+    // nors extras
+    val preferredRefreshRate: String = "auto",
+    val widgetDensity: Int = 1, // 0 = compact, 1 = normal, 2 = spacious
+    val gridLabelSize: Int = 12, // sp
+
     val searchBarStyle: SearchBarStyle = SearchBarStyle.Transparent,
     val searchBarColors: SearchBarColors = SearchBarColors.Auto,
     val searchBarKeyboard: Boolean = true,

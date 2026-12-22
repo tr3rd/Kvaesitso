@@ -49,6 +49,10 @@ class IconsSettingsScreenVM(
         uiSettings.setGridIconSize(iconSize)
     }
 
+    fun setLabelSize(labelSize: Int) {
+        uiSettings.setGridLabelSize(labelSize)
+    }
+
     fun setShowLabels(showLabels: Boolean) {
         uiSettings.setGridShowLabels(showLabels)
     }
