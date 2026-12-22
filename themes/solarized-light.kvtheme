@@ -1,0 +1,149 @@
+{
+  "name": "Solarized Light",
+  "lightColorScheme": {
+    "primary": [
+      "#",
+      "#ff268bd2"
+    ],
+    "onPrimary": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "primaryContainer": [
+      "#",
+      "#ff268bd2"
+    ],
+    "onPrimaryContainer": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "secondary": [
+      "#",
+      "#ff2aa198"
+    ],
+    "onSecondary": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "secondaryContainer": [
+      "#",
+      "#ff2aa198"
+    ],
+    "onSecondaryContainer": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "tertiary": [
+      "#",
+      "#ff859900"
+    ],
+    "onTertiary": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "tertiaryContainer": [
+      "#",
+      "#ff859900"
+    ],
+    "onTertiaryContainer": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "error": [
+      "#",
+      "#ffdc322f"
+    ],
+    "onError": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "errorContainer": [
+      "#",
+      "#ffdc322f"
+    ],
+    "onErrorContainer": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "surface": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "onSurface": [
+      "#",
+      "#ff657b83"
+    ],
+    "onSurfaceVariant": [
+      "#",
+      "#ff657b83"
+    ],
+    "outline": [
+      "#",
+      "#ff93a1a1"
+    ],
+    "outlineVariant": [
+      "#",
+      "#ffa8b8b8"
+    ],
+    "inverseSurface": [
+      "#",
+      "#ff073642"
+    ],
+    "inverseOnSurface": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "inversePrimary": [
+      "#",
+      "#ff268bd2"
+    ],
+    "surfaceDim": [
+      "#",
+      "#ffeee8d5"
+    ],
+    "surfaceBright": [
+      "#",
+      "#fffffbf0"
+    ],
+    "surfaceContainerLowest": [
+      "#",
+      "#ffeee8d5"
+    ],
+    "surfaceContainerLow": [
+      "#",
+      "#ffeee8d5"
+    ],
+    "surfaceContainer": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "surfaceContainerHigh": [
+      "#",
+      "#fffffbf0"
+    ],
+    "surfaceContainerHighest": [
+      "#",
+      "#fffffbf0"
+    ],
+    "background": [
+      "#",
+      "#fffdf6e3"
+    ],
+    "onBackground": [
+      "#",
+      "#ff657b83"
+    ],
+    "surfaceTint": [
+      "#",
+      "#ff268bd2"
+    ],
+    "scrim": [
+      "#",
+      "#ff000000"
+    ],
+    "surfaceVariant": [
+      "#",
+      "#fffdf6e3"
+    ]
+  }
+}

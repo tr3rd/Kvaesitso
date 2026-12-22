@@ -1,0 +1,149 @@
+{
+  "name": "Tokyo Night",
+  "darkColorScheme": {
+    "primary": [
+      "#",
+      "#ff7aa2f7"
+    ],
+    "onPrimary": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "primaryContainer": [
+      "#",
+      "#ff7aa2f7"
+    ],
+    "onPrimaryContainer": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "secondary": [
+      "#",
+      "#ff9ece6a"
+    ],
+    "onSecondary": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "secondaryContainer": [
+      "#",
+      "#ff9ece6a"
+    ],
+    "onSecondaryContainer": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "tertiary": [
+      "#",
+      "#ffbb9af7"
+    ],
+    "onTertiary": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "tertiaryContainer": [
+      "#",
+      "#ffbb9af7"
+    ],
+    "onTertiaryContainer": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "error": [
+      "#",
+      "#fff7768e"
+    ],
+    "onError": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "errorContainer": [
+      "#",
+      "#fff7768e"
+    ],
+    "onErrorContainer": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "surface": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "onSurface": [
+      "#",
+      "#ffa9b1d6"
+    ],
+    "onSurfaceVariant": [
+      "#",
+      "#ffa9b1d6"
+    ],
+    "outline": [
+      "#",
+      "#ff3b4261"
+    ],
+    "outlineVariant": [
+      "#",
+      "#ff292e42"
+    ],
+    "inverseSurface": [
+      "#",
+      "#ffdfe4f7"
+    ],
+    "inverseOnSurface": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "inversePrimary": [
+      "#",
+      "#ff7aa2f7"
+    ],
+    "surfaceDim": [
+      "#",
+      "#ff16161e"
+    ],
+    "surfaceBright": [
+      "#",
+      "#ff24283b"
+    ],
+    "surfaceContainerLowest": [
+      "#",
+      "#ff16161e"
+    ],
+    "surfaceContainerLow": [
+      "#",
+      "#ff16161e"
+    ],
+    "surfaceContainer": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "surfaceContainerHigh": [
+      "#",
+      "#ff24283b"
+    ],
+    "surfaceContainerHighest": [
+      "#",
+      "#ff24283b"
+    ],
+    "background": [
+      "#",
+      "#ff1a1b26"
+    ],
+    "onBackground": [
+      "#",
+      "#ffa9b1d6"
+    ],
+    "surfaceTint": [
+      "#",
+      "#ff7aa2f7"
+    ],
+    "scrim": [
+      "#",
+      "#ff000000"
+    ],
+    "surfaceVariant": [
+      "#",
+      "#ff1a1b26"
+    ]
+  }
+}

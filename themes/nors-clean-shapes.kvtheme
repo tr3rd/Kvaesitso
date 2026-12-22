@@ -1,0 +1,16 @@
+{
+  "name": "Nors Clean Shapes",
+  "shapes": {
+    "name": "Nors Clean Shapes",
+    "baseShape": "r.24|24|24|24",
+    "extraSmall": "r.12|12|12|12",
+    "small": "r.16|16|16|16",
+    "medium": "r.20|20|20|20",
+    "large": "r.24|24|24|24",
+    "largeIncreased": "r.28|28|28|28",
+    "extraLarge": "r.32|32|32|32",
+    "extraLargeIncreased": "r.36|36|36|36",
+    "extraExtraLarge": "r.40|40|40|40"
+  },
+  "version": 2
+}

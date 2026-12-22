@@ -1,0 +1,157 @@
+{
+  "name": "Catppuccin Latte Mauve",
+  "corePalette": {
+    "primary": null,
+    "secondary": null,
+    "tertiary": null,
+    "neutral": null,
+    "neutralVariant": null,
+    "error": null
+  },
+  "lightColorScheme": {
+    "primary": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onPrimary": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "primaryContainer": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onPrimaryContainer": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "secondary": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onSecondary": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "secondaryContainer": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onSecondaryContainer": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "tertiary": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onTertiary": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "tertiaryContainer": [
+      "#",
+      "#ff8839ef"
+    ],
+    "onTertiaryContainer": [
+      "#",
+      "#ff9552e6"
+    ],
+    "error": [
+      "#",
+      "#ffd20f39"
+    ],
+    "onError": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "errorContainer": [
+      "#",
+      "#ffb7032d"
+    ],
+    "onErrorContainer": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "surface": [
+      "#",
+      "#ffeff1f5"
+    ],
+    "onSurface": [
+      "#",
+      "#ff4c4f69"
+    ],
+    "onSurfaceVariant": [
+      "#",
+      "#ff8839ef"
+    ],
+    "outline": [
+      "#",
+      "#ffacb0be"
+    ],
+    "outlineVariant": [
+      "#",
+      "#ffbcc0cc"
+    ],
+    "inverseSurface": [
+      "#",
+      "#ff1e1e2e"
+    ],
+    "inverseOnSurface": [
+      "#",
+      "#ffcdd6f4"
+    ],
+    "inversePrimary": [
+      "#",
+      "#ffcba6f7"
+    ],
+    "surfaceDim": [
+      "#",
+      "#ffe6e9ef"
+    ],
+    "surfaceBright": [
+      "#",
+      "#ffccd0da"
+    ],
+    "surfaceContainerLowest": [
+      "#",
+      "#ffdce0e8"
+    ],
+    "surfaceContainerLow": [
+      "#",
+      "#fff2f2f4"
+    ],
+    "surfaceContainer": [
+      "#",
+      "#ffe6e9ef"
+    ],
+    "surfaceContainerHigh": [
+      "#",
+      "#ffeff1f5"
+    ],
+    "surfaceContainerHighest": [
+      "#",
+      "#ffccd0da"
+    ],
+    "background": [
+      "$",
+      "$n.6"
+    ],
+    "onBackground": [
+      "#",
+      "#ff4c4f69"
+    ],
+    "surfaceTint": [
+      "#",
+      "#ffeff1f5"
+    ],
+    "scrim": [
+      "$",
+      "$n.0"
+    ],
+    "surfaceVariant": [
+      "#",
+      "#ffeff1f5"
+    ]
+  }
+}

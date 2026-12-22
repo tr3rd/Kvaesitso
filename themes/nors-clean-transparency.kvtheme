@@ -1,0 +1,10 @@
+{
+  "name": "Nors Clean Transparency",
+  "transparencies": {
+    "name": "Nors Clean Transparency",
+    "background": 0.55,
+    "surface": 0.8,
+    "elevatedSurface": 0.7
+  },
+  "version": 2
+}
