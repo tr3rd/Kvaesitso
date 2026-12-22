@@ -825,6 +825,7 @@
     <string name="gesture_action_category_system">System actions</string>
     <string name="gesture_action_category_apps">Apps and shortcuts</string>
     <string name="gesture_action_open_search">Search / app drawer</string>
+    <string name="gesture_action_apps_drawer">All apps</string>
     <string name="gesture_action_widgets">Widgets</string>
     <string name="gesture_action_widgets_new">New widgets page</string>
     <string name="gesture_action_widgets_empty">Empty</string>
