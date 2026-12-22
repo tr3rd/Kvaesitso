@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <g fill="none" stroke="#232136" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ears -->
+    <path d="M40 30 L35 13 L49 23"/>
+    <path d="M68 30 L73 13 L59 23"/>
+    <path d="M40 22 L43 26"/>
+    <path d="M68 22 L65 26"/>
+    <!-- head -->
+    <path d="M37 38 C37 27 44 21 54 21 C64 21 71 27 71 38 C71 49 64 55 54 55 C44 55 37 49 37 38 Z"/>
+    <!-- cheek fluff -->
+    <path d="M36 42 l-4 1"/>
+    <path d="M37 47 l-4 2"/>
+    <path d="M72 42 l4 1"/>
+    <path d="M71 47 l4 2"/>
+    <!-- eyes (happy closed) -->
+    <path d="M45 37 q3.5 3.5 7 0"/>
+    <path d="M56 37 q3.5 3.5 7 0"/>
+    <!-- nose + mouth -->
+    <path d="M52 42 h4 l-2 3 Z"/>
+    <path d="M54 45 v2"/>
+    <path d="M54 47 q-3 3 -6 1"/>
+    <path d="M54 47 q3 3 6 1"/>
+    <!-- whiskers -->
+    <path d="M28 40 l8 1"/>
+    <path d="M28 45 l8 0"/>
+    <path d="M28 50 l8 -1"/>
+    <path d="M80 40 l-8 1"/>
+    <path d="M80 45 l-8 0"/>
+    <path d="M80 50 l-8 -1"/>
+    <!-- fluffy body -->
+    <path d="M41 54 C31 60 26 72 28 84 C29 91 37 95 54 95 C71 95 79 91 80 84 C82 72 77 60 67 54"/>
+    <!-- chest fluff -->
+    <path d="M47 62 l3.5 3.5 l3.5 -3.5 l3.5 3.5 l3.5 -3.5"/>
+    <!-- fur texture -->
+    <path d="M33 88 q3 -4 6 0"/>
+    <path d="M44 91 q3 -4 6 0"/>
+    <path d="M57 91 q3 -4 6 0"/>
+    <path d="M68 88 q3 -4 6 0"/>
+    <!-- paws -->
+    <path d="M47 95 v-6 q0 -3 3.5 -3"/>
+    <path d="M61 95 v-6 q0 -3 -3.5 -3"/>
+    <!-- tail with fluffy tip -->
+    <path d="M80 82 C90 80 94 71 90 63 C88 59 84 58 82 61"/>
+    <path d="M90 63 l4 -1 l-2 -3 l4 -3"/>
+  </g>
+</svg>

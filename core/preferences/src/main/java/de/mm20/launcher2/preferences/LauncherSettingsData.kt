@@ -65,7 +65,9 @@ data class LauncherSettingsData internal constructor(
     val homeScreenDockRows: Int = 1,
     val homeScreenWidgets: Boolean = false,
 
-    val favoritesEnabled: Boolean = true,
+    // nors-launcher: favorites section removed from the app list by default;
+    // re-enable via Settings → Search → Favorites
+    val favoritesEnabled: Boolean = false,
     val favoritesFrequentlyUsed: Boolean = true,
     val favoritesFrequentlyUsedRows: Int = 1,
     val favoritesEditButton: Boolean = true,

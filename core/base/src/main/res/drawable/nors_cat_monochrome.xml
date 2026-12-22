@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome (themed-icon) variant of nors_cat: black line art, the system
+     applies the tint. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.75"
+        android:scaleY="0.75">
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M40 30 L35 13 L49 23 M68 30 L73 13 L59 23 M40 22 L43 26 M68 22 L65 26 M37 38 C37 27 44 21 54 21 C64 21 71 27 71 38 C71 49 64 55 54 55 C44 55 37 49 37 38 Z M36 42 l-4 1 M37 47 l-4 2 M72 42 l4 1 M71 47 l4 2 M45 37 q3.5 3.5 7 0 M56 37 q3.5 3.5 7 0 M52 42 h4 l-2 3 Z M54 45 v2 M54 47 q-3 3 -6 1 M54 47 q3 3 6 1 M28 40 l8 1 M28 45 l8 0 M28 50 l8 -1 M80 40 l-8 1 M80 45 l-8 0 M80 50 l-8 -1 M41 54 C31 60 26 72 28 84 C29 91 37 95 54 95 C71 95 79 91 80 84 C82 72 77 60 67 54 M47 62 l3.5 3.5 l3.5 -3.5 l3.5 3.5 l3.5 -3.5 M33 88 q3 -4 6 0 M44 91 q3 -4 6 0 M57 91 q3 -4 6 0 M68 88 q3 -4 6 0 M47 95 v-6 q0 -3 3.5 -3 M61 95 v-6 q0 -3 -3.5 -3 M80 82 C90 80 94 71 90 63 C88 59 84 58 82 61 M90 63 l4 -1 l-2 -3 l4 -3"
+            android:strokeColor="#FF000000"
+            android:strokeWidth="2.75"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
