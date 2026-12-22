@@ -9,6 +9,7 @@ import de.mm20.launcher2.ui.component.preferences.PreferenceCategory
 import de.mm20.launcher2.ui.component.preferences.PreferenceScreen
 import de.mm20.launcher2.ui.locals.LocalBackStack
 import de.mm20.launcher2.ui.settings.about.AboutSettingsRoute
+import de.mm20.launcher2.ui.settings.appaliases.AppAliasesSettingsRoute
 import de.mm20.launcher2.ui.settings.appearance.AppearanceSettingsRoute
 import de.mm20.launcher2.ui.settings.backup.BackupSettingsRoute
 import de.mm20.launcher2.ui.settings.debug.DebugSettingsRoute
@@ -62,6 +63,14 @@ fun MainSettingsScreen() {
                     summary = stringResource(id = R.string.preference_screen_search_summary),
                     onClick = {
                         backStack.add(SearchSettingsRoute)
+                    }
+                )
+                Preference(
+                    icon = R.drawable.action_key_24px,
+                    title = stringResource(id = R.string.preference_screen_app_aliases),
+                    summary = stringResource(id = R.string.preference_screen_app_aliases_summary),
+                    onClick = {
+                        backStack.add(AppAliasesSettingsRoute)
                     }
                 )
                 Preference(

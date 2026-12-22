@@ -141,6 +141,8 @@ import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterHelpSettingsRout
 import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterHelpSettingsScreen
 import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterSettingsRoute
 import de.mm20.launcher2.ui.settings.unitconverter.UnitConverterSettingsScreen
+import de.mm20.launcher2.ui.settings.appaliases.AppAliasesSettingsRoute
+import de.mm20.launcher2.ui.settings.appaliases.AppAliasesSettingsScreen
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsRoute
 import de.mm20.launcher2.ui.settings.weather.WeatherIntegrationSettingsScreen
 import de.mm20.launcher2.ui.settings.wikipedia.WikipediaSettingsRoute
@@ -325,6 +327,9 @@ class SettingsActivity : BaseActivity() {
             }
             entry<AppSearchSettingsRoute> {
                 AppSearchSettingsScreen()
+            }
+            entry<AppAliasesSettingsRoute> {
+                AppAliasesSettingsScreen()
             }
             entry<SmartspacerSettingsRoute> {
                 SmartspacerSettingsScreen()
