@@ -36,6 +36,17 @@ generated JSON. The Catppuccin files come from https://github.com/catppuccin/kva
    panel; keep "Widgets on home screen" off).
 5. Settings → Homescreen → Nors extras → Refresh rate → 90 Hz (or 60 to save battery).
 
+## Nors quick triggers (type these in search)
+
+| Trigger | Action |
+|---|---|
+| `! anything` | **Capture in Bloom** — opens Bloom's capture screen |
+| `# anything` | **Search Bloom for "anything"** — opens Bloom with the search already run |
+| `dc` | **Open Discord** — launches the app, or discord.com if not installed |
+
+Bloom deep links verified against Bloom source (`bloom://capture`, `bloom://search/<query>`;
+package `com.rrajath.grove`, legacy `grove://` scheme also works).
+
 ## Already built in (no code needed)
 
 - **Grid layout:** Settings → Grid & icons — icon size (32–64), columns (3–12),

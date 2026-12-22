@@ -17,6 +17,8 @@ import de.mm20.launcher2.searchactions.actions.SearchAction
 import de.mm20.launcher2.searchactions.actions.SearchActionIcon
 import de.mm20.launcher2.searchactions.builders.SearchActionBuilder
 import de.mm20.launcher2.searchactions.builders.CustomWebsearchActionBuilder
+import de.mm20.launcher2.searchactions.builders.BloomActionBuilder
+import de.mm20.launcher2.searchactions.builders.DiscordActionBuilder
 import de.mm20.launcher2.searchactions.builders.PrivateSpaceLockActionBuilder
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
@@ -81,6 +83,10 @@ internal class SearchActionServiceImpl(
                     results += privateSpaceAction
                 }
             }
+
+            // nors-launcher: Bloom + Discord quick actions (always on, trigger-prefixed)
+            BloomActionBuilder().build(context, classificationResult)?.let { results += it }
+            DiscordActionBuilder().build(context, classificationResult)?.let { results += it }
 
             for (builder in it) {
                 val result = builder.build(context, classificationResult)

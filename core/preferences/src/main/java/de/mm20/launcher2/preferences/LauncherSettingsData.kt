@@ -112,7 +112,7 @@ data class LauncherSettingsData internal constructor(
     val gridColumnCount: Int = 5,
     val gridIconSize: Int = 48,
     val gridLabels: Boolean = true,
-    val gridList: Boolean = false,
+    val gridList: Boolean = true, // nors-launcher: Commander-style list results by default
     val gridListIcons: Boolean = true,
 
     // nors extras
