@@ -72,6 +72,7 @@ fun MainSettingsScreen() {
                         backStack.add(GesturesSettingsRoute)
                     }
                 )
+                /* nors-launcher: integrations and plugins trimmed (private minimal build)
                 Preference(
                     icon = R.drawable.power_24px,
                     title = stringResource(id = R.string.preference_screen_integrations),
@@ -88,6 +89,7 @@ fun MainSettingsScreen() {
                         backStack.add(PluginsSettingsRoute)
                     }
                 )
+                */
                 Preference(
                     icon = R.drawable.translate_24px,
                     title = stringResource(id = R.string.preference_screen_locale),

@@ -94,11 +94,12 @@ data class LauncherSettingsData internal constructor(
     val unitConverterEnabled: Boolean = true,
     val unitConverterCurrencies: Boolean = true,
 
-    val wikipediaSearchEnabled: Boolean = true,
+    // nors-launcher: online search providers off by default (minimal private build)
+    val wikipediaSearchEnabled: Boolean = false,
     val wikipediaSearchImages: Boolean = true,
     val wikipediaCustomUrl: String? = null,
 
-    val websiteSearchEnabled: Boolean = true,
+    val websiteSearchEnabled: Boolean = false,
 
     val badgesNotifications: Boolean = true,
     val badgesSuspendedApps: Boolean = true,

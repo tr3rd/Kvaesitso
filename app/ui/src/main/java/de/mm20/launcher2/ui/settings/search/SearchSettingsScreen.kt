@@ -247,6 +247,7 @@ fun SearchSettingsScreen() {
                     }
                 )
 
+                /* nors-launcher: online providers hidden from settings (defaults off)
                 PreferenceWithSwitch(
                     title = stringResource(R.string.preference_search_wikipedia),
                     summary = stringResource(R.string.preference_search_wikipedia_summary),
@@ -269,6 +270,7 @@ fun SearchSettingsScreen() {
                         viewModel.setWebsites(it)
                     }
                 )
+                */
                 GuardedPreference(
                     locked = hasLocationPermission == false,
                     onUnlock = {
