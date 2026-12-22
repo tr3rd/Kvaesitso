@@ -15,6 +15,7 @@ import de.mm20.launcher2.profiles.ProfileManager
 import de.mm20.launcher2.search.Application
 import de.mm20.launcher2.search.ResultScore
 import de.mm20.launcher2.search.SearchableRepository
+import de.mm20.launcher2.search.isUnspecified
 import de.mm20.launcher2.search.StringNormalizer
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -45,6 +46,7 @@ internal class AppRepositoryImpl(
     private val profileManager: ProfileManager,
     private val systemEventBus: SystemEventBus,
     private val stringNormalizer: StringNormalizer,
+    private val aliasStore: AppAliasStore,
 ) : AppRepository {
     private val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
 
@@ -165,6 +167,7 @@ internal class AppRepositoryImpl(
         return installedApps.map { apps ->
             withContext(Dispatchers.Default) {
                 val normalizerId = stringNormalizer.id
+                val aliases = aliasStore.aliases()
                 val appResults = mutableListOf<LauncherApp>()
                 if (query.isEmpty()) {
                     appResults.addAll(apps)
@@ -183,7 +186,11 @@ internal class AppRepositoryImpl(
                                 }
                             ),
                         )
-                        if (score.score < 0.8f) return@mapNotNull null
+                        // Commander-style: a user-defined alias matching the query accepts
+                        // the app even when the fzf score is below the match threshold.
+                        val aliasMatch = aliases[app.componentName.packageName].orEmpty()
+                            .any { stringNormalizer.normalize(it).startsWith(normalizedQuery) }
+                        if (score.score < 0.8f && !aliasMatch) return@mapNotNull null
                         app.copy(
                             score = score
                         )
@@ -192,7 +199,21 @@ internal class AppRepositoryImpl(
                     val componentName = ComponentName.unflattenFromString(query)
                     getActivityByComponentName(componentName)?.let { appResults.add(it) }
                 }
-                appResults.sort()
+                // Commander-style ordering: alias exact > alias prefix > label prefix >
+                // label substring > fzf score > shorter label.
+                val ranked = AppRanking.rank(
+                    query = query,
+                    candidates = appResults.map {
+                        AppRanking.Candidate(
+                            packageName = it.componentName.packageName,
+                            label = it.label,
+                            score = if (it.score.isUnspecified) 1f else it.score.score,
+                        )
+                    },
+                    aliases = aliases,
+                )
+                val order = ranked.withIndex().associate { (index, candidate) -> candidate.packageName to index }
+                appResults.sortBy { order[it.componentName.packageName] ?: Int.MAX_VALUE }
                 appResults.toImmutableList()
             }
         }
