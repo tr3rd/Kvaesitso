@@ -33,7 +33,7 @@ android {
         applicationId = "nors.launcher"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = System.getenv("VERSION_CODE_OVERRIDE")?.toIntOrNull() ?: 2026122000
+        versionCode = System.getenv("VERSION_CODE_OVERRIDE")?.toIntOrNull() ?: 2026122200
         versionName = "1.42.2"
         signingConfig = signingConfigs.getByName("debug")
     }
